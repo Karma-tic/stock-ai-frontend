@@ -8,7 +8,7 @@ type SEOProps = {
   type?: 'website' | 'article';
 };
 
-const SITE_URL = 'https://byteplay.org';
+const SITE_URL = 'https://www.byteplay.org';
 
 function upsertMeta(selector: string, createAttrs: Record<string, string>, content: string) {
   let tag = document.head.querySelector(selector) as HTMLMetaElement | null;

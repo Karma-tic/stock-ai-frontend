@@ -66,9 +66,8 @@ export default function Pricing({ onGetStarted }: { onGetStarted: () => void }) 
             <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="tnum text-4xl font-semibold tracking-[-0.03em] text-ink">₹99</span>
               <span className="text-sm text-muted">for 30 days</span>
-              <span className="tnum text-sm text-muted line-through">₹499</span>
             </p>
-            <p className="mt-1 text-sm text-muted">Regular price ₹499. Does not renew.</p>
+            <p className="mt-1 text-sm text-muted">One payment. Does not renew.</p>
             <Features groups={PRO} pro />
             <Button size="lg" className="mt-8 w-full" onClick={onGetStarted}>
               Go Pro
