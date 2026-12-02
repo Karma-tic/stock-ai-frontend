@@ -76,7 +76,7 @@ export default function StockPage({ user }: { user?: any }) {
     '@type': 'Corporation',
     name,
     tickerSymbol: `NSE: ${profile.symbol}`,
-    url: `https://byteplay.org/stock/${profile.symbol}`,
+    url: `https://www.byteplay.org/stock/${profile.symbol}`,
     ...(sector ? { industry: sector } : {}),
   };
 
