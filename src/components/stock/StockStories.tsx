@@ -5,7 +5,7 @@ import { addToWatchlist, getWatchlist, removeFromWatchlist } from '../../lib/api
 import { Button } from '../ui/Button';
 import { STORY_PARTS } from './StorySections';
 
-// Phones: a stock's story as six full-screen cards. Swipe, or tap the left or right edge.
+// Phones: a stock's story as full-screen cards. Swipe, or tap the left or right edge.
 // No auto-advance; the reader is in control. Why: a complete picture in about 20 seconds.
 export default function StockStories({
   ticker,

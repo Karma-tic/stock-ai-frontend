@@ -7,6 +7,7 @@ import { ButtonLink } from './ui/Button';
 import Price, { Change } from './ui/Price';
 import StockStories from './stock/StockStories';
 import SmartMoney from './stock/SmartMoney';
+import FilingCheck from './stock/FilingCheck';
 import { useStockData } from './stock/storyData';
 import { KeyNumbers, PriceToday, STORY_PARTS, Sources, SupportConcern, WatchFor, WhatHappened } from './stock/StorySections';
 import MorningBriefSignup from './MorningBriefSignup';
@@ -66,6 +67,7 @@ export default function StockPage({ user }: { user?: any }) {
     <WhatHappened key="h" story={story} loading={storyLoading} />,
     <KeyNumbers key="n" quote={quote} story={story} failed={status.quote === 'error' && status.story === 'error'} />,
     <SmartMoney key="m" ticker={profile.symbol} />,
+    <FilingCheck key="f" ticker={profile.symbol} />,
     <SupportConcern key="e" story={story} loading={storyLoading} />,
     <WatchFor key="w" story={story} loading={storyLoading} />,
     <Sources key="s" story={story} loading={storyLoading} />,
