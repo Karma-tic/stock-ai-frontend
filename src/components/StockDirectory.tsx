@@ -6,7 +6,7 @@ import SEO from './SEO';
 import PageHeader from './ui/PageHeader';
 import SearchField from './ui/SearchField';
 
-type Row = { s: string; n: string; c?: string; x?: 1 };
+type Row = { s: string; n: string; c?: string; x?: 1; p?: 1 };
 type Scope = 'nifty' | 'all';
 
 const PAGE = 60;
@@ -55,7 +55,8 @@ export default function StockDirectory() {
       if (!q) return true;
       return r.s.includes(q) || r.n.toUpperCase().includes(q);
     });
-    if (!q) return list;
+    // Nothing searched: large, widely followed companies first, then A to Z.
+    if (!q) return [...list].sort((a, b) => (b.p || 0) - (a.p || 0) || a.s.localeCompare(b.s));
     // Symbol matches first, so "TCS" finds TCS before companies whose name contains it.
     const rank = (r: Row) => (r.s === q ? 0 : r.s.startsWith(q) ? 1 : r.n.toUpperCase().startsWith(q) ? 2 : 3);
     return [...list].sort((a, b) => rank(a) - rank(b) || a.s.localeCompare(b.s));
@@ -101,21 +102,6 @@ export default function StockDirectory() {
                   </button>
                 ))}
               </div>
-            )}
-            {sectors.length > 0 && (
-              <label className="text-sm">
-                <span className="sr-only">Sector</span>
-                <select
-                  value={sector}
-                  onChange={(e) => setSector(e.target.value)}
-                  className="h-10 rounded-control border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
-                >
-                  <option value={ALL_SECTORS}>{ALL_SECTORS}</option>
-                  {sectors.map(([name, n]) => (
-                    <option key={name} value={name}>{name} ({n})</option>
-                  ))}
-                </select>
-              </label>
             )}
           </div>
         </div>
