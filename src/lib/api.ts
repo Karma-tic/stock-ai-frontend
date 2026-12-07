@@ -45,6 +45,7 @@ export type BetaApplicationPayload = {
 };
 export const submitBetaApplication = (data: BetaApplicationPayload) => api.post('/api/beta/apply', data);
 export const getStock = (ticker: string) => api.get(`/api/stock/${ticker}`);
+export const getStockDirectory = () => api.get('/api/stocks/directory');
 export const getStockStory = (ticker: string) => api.get(`/api/stock/${ticker}/story`);
 export const getMarketFlows = () => api.get('/api/market/flows');
 export const getStudies = () => api.get('/api/studies');
