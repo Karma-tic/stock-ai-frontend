@@ -183,11 +183,22 @@ export function KeyNumbers({ quote, story, failed }: { quote: Quote | null; stor
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-xs text-muted">
+            {m0basis(metrics)} change, as filed.{' '}
+            {story?.earnings?.source_url ? (
+              <a href={story.earnings.source_url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
+                {story.earnings.source || 'Source'}
+              </a>
+            ) : story?.earnings?.source}
+          </p>
         </div>
       )}
     </div>
   );
 }
+
+const m0basis = (metrics: { basis: string }[]) =>
+  metrics.every((m) => m.basis === 'YoY') ? 'Year-on-year' : 'Year-on-year (YoY) or quarter-on-quarter (QoQ)';
 
 // 4. Supporting vs concerning
 export function SupportConcern({ story, loading }: { story: Story | null; loading: boolean }) {
@@ -280,6 +291,7 @@ export const STORY_PARTS = [
   { id: 'happened', title: 'What happened' },
   { id: 'numbers', title: 'Numbers that matter' },
   { id: 'money', title: 'Big investors' },
+  { id: 'filings', title: 'Filing check' },
   { id: 'evidence', title: 'Supporting vs concerning' },
   { id: 'watch', title: 'Watch for' },
   { id: 'sources', title: 'Sources' },

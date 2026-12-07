@@ -18,7 +18,7 @@ export type Story = {
   company_name?: string;
   price_context: { current_price?: number; day_change_pct?: number; position_in_52w?: number; week52_high?: number; week52_low?: number };
   trend?: { status: string; returns_pct?: Record<string, number | null>; drawdown_from_52w_high_pct?: number | null; source_name?: string; source_url?: string; latest_date?: string };
-  earnings: { period?: string | null; metrics: { label: string; change_pct: number; basis: string }[] };
+  earnings: { period?: string | null; metrics: { label: string; change_pct: number; basis: string }[]; source?: string | null; source_url?: string | null };
   evidence: { support: Evidence[]; challenge: Evidence[]; watch: Evidence[] };
   watch_next: string[];
   disclaimer: string;
