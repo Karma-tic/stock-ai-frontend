@@ -57,6 +57,7 @@ const FnOCalculator = lazyPage(() => import('./components/FnOCalculator'));
 const StockPage = lazyPage(() => import('./components/StockPage'));
 const StockComparison = lazyPage(() => import('./components/StockComparison'));
 const StockScreener = lazyPage(() => import('./components/StockScreener'));
+const StockDirectory = lazyPage(() => import('./components/StockDirectory'));
 const DividendTracker = lazyPage(() => import('./components/DividendTracker'));
 const Chapter1 = lazyPage(() => import('./components/learn/Chapter1'));
 const Chapter2 = lazyPage(() => import('./components/learn/Chapter2'));
@@ -182,7 +183,7 @@ function AppLayout({ user, isDarkMode, onToggleTheme }: { user: any; isDarkMode:
           <Route path="/tools/fno-calculator" element={<FnOCalculator />} />
           <Route path="/tools/stock-comparison" element={<StockComparison />} />
           
-          <Route path="/stocks" element={<StockScreener />} />
+          <Route path="/stocks" element={<StockDirectory />} />
           <Route path="/stocks/screener" element={<StockScreener />} />
           <Route path="/stocks/dividends" element={<DividendTracker />} />
           <Route path="/stock/:symbol" element={<StockPage user={user} />} />
