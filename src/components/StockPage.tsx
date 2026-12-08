@@ -67,7 +67,7 @@ export default function StockPage({ user }: { user?: any }) {
     <WhatHappened key="h" story={story} loading={storyLoading} />,
     <KeyNumbers key="n" quote={quote} story={story} failed={status.quote === 'error' && status.story === 'error'} />,
     <SmartMoney key="m" ticker={profile.symbol} />,
-    <FilingCheck key="f" ticker={profile.symbol} />,
+    <FilingCheck key="f" ticker={profile.symbol} user={user} />,
     <SupportConcern key="e" story={story} loading={storyLoading} />,
     <WatchFor key="w" story={story} loading={storyLoading} />,
     <Sources key="s" story={story} loading={storyLoading} />,

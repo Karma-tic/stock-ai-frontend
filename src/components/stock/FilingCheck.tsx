@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ExternalLink } from 'lucide-react';
 import { getFilingCheck } from '../../lib/api';
 import Skeleton from '../ui/Skeleton';
+import FollowFilings from './FollowFilings';
 
 type Item = { title: string; category: string; date: string | null; url: string };
 type CheckRow = { key: string; label: string; meaning: string; count: number; items: Item[] };
@@ -21,7 +22,7 @@ const day = (iso?: string | null) =>
 // A year of the company's exchange filings, read for the disclosures that most often
 // signal trouble. Facts only: each hit links to its filing, and a clean line says how
 // many filings were read, so "none found" means something.
-export default function FilingCheck({ ticker }: { ticker: string }) {
+export default function FilingCheck({ ticker, user }: { ticker: string; user?: any }) {
   const [data, setData] = useState<Data | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [open, setOpen] = useState<string | null>(null);
@@ -126,6 +127,8 @@ export default function FilingCheck({ ticker }: { ticker: string }) {
           </ul>
         </div>
       )}
+
+      <FollowFilings ticker={ticker} user={user} />
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         A filing on one of these topics is a reason to read it, not a verdict; many are routine. Matched by the words in each filing&apos;s subject, so
