@@ -50,7 +50,7 @@ export default function ResultsCalendar() {
     <div className="min-h-[100dvh] bg-canvas">
       <SEO
         title="Results Calendar: NSE Quarterly Results This Week | Stock AI"
-        description="Which NSE companies announce quarterly results in the next two weeks, from NSE's event calendar. Open any company for its results, filings and news, with sources."
+        description="Which NSE companies announce quarterly results in the next 30 days, from NSE's event calendar. Open any company for its results, filings and news, with sources."
         canonicalPath="/results"
       />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
@@ -58,7 +58,7 @@ export default function ResultsCalendar() {
           eyebrow="Results calendar"
           icon={CalendarDays}
           title="Who reports results, and when"
-          intro="Companies holding the board meeting that approves their quarterly results in the next two weeks. Open a company to see its numbers once they are filed, or follow it to get an email when it files something worth reading."
+          intro="Companies holding the board meeting that approves their quarterly results in the next 30 days. Open a company to see its numbers once they are filed, or follow it to get an email when it files something worth reading."
         />
 
         <SearchField value={query} onChange={setQuery} placeholder="Search symbol or company" className="sm:w-80" />
@@ -79,13 +79,13 @@ export default function ResultsCalendar() {
         {state === 'ready' && data?.status === 'ok' && (
           <>
             <p className="mb-4 mt-4 text-xs text-muted" aria-live="polite">
-              {data.total.toLocaleString('en-IN')} results meetings from {dayLabel(data.from).replace(/^Today, /, '')} to{' '}
+              {data.total.toLocaleString('en-IN')} results {data.total === 1 ? 'meeting' : 'meetings'} from {dayLabel(data.from).replace(/^Today, /, '')} to{' '}
               {new Date(`${data.to}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.
               {' '}Large, widely followed companies are listed first each day.
             </p>
             {days.length === 0 ? (
               <p className="rounded-card border border-line bg-surface p-6 text-sm text-muted">
-                {query ? `No results meeting matches “${query}” in the next two weeks.` : 'No company has announced a results meeting for the next two weeks yet. Results season runs from about the 10th of January, April, July and October.'}
+                {query ? `No results meeting matches “${query}” in the next 30 days.` : 'No company has announced a results meeting for the next 30 days yet. Results season runs from about the 10th of January, April, July and October.'}
               </p>
             ) : (
               <ol className="space-y-4">
