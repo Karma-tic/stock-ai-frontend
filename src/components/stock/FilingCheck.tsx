@@ -5,6 +5,7 @@ import Skeleton from '../ui/Skeleton';
 import FollowFilings from './FollowFilings';
 
 type Item = { title: string; category: string; date: string | null; url: string };
+type Doc = { key: string; label: string; title: string; date: string | null; url: string };
 type CheckRow = { key: string; label: string; meaning: string; count: number; items: Item[] };
 type Data = {
   status: 'ok' | 'unavailable';
@@ -12,6 +13,7 @@ type Data = {
   from?: string | null;
   to?: string | null;
   checks?: CheckRow[];
+  documents?: Doc[];
   source?: string;
   source_url?: string;
 };
@@ -122,6 +124,25 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
             {clean.map((c) => (
               <li key={c.key} title={c.meaning} className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-ink/80">
                 <Check className="h-3.5 w-3.5 text-up" aria-hidden="true" /> {c.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {data.documents && data.documents.length > 0 && (
+        <div className="mt-5">
+          <p className="text-xs font-medium text-muted">Latest company documents</p>
+          <ul className="mt-2 divide-y divide-line rounded-control border border-line">
+            {data.documents.map((d) => (
+              <li key={d.key}>
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 px-3 py-2.5 hover:bg-ink/[0.03]">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium text-ink group-hover:text-accent">{d.label}</span>
+                    <span className="block truncate text-xs text-muted">{d.title}{d.date ? ` · ${day(d.date)}` : ''}</span>
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
+                </a>
               </li>
             ))}
           </ul>
