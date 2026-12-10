@@ -55,7 +55,7 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
   if (state === 'error' || !data || data.status !== 'ok' || !data.checks) {
     return (
       <p className="text-sm text-muted">
-        NSE&apos;s filing list could not be read just now. Try again later, or read the filings on{' '}
+        The NSE and BSE filing lists could not be read just now. Try again later, or read the filings on{' '}
         <a href={`https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(ticker)}`} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
           NSE
         </a>
