@@ -597,6 +597,8 @@ function BoardBody({
   const oneLiner = analysis.short_summary && !hasVerdictWords(analysis.short_summary) ? String(analysis.short_summary) : '';
   const oneLinerFallback = [support[0]?.text, concern[0]?.text].filter(Boolean) as string[];
   const tone = NEWS_TONE[ratings.news_sentiment] || NEWS_TONE.NEUTRAL;
+  // Worked out from the numbers when no AI provider was available: no news reading.
+  const byRules = sig?.method === 'rules';
   const price = result?.stock?.current_price ?? stock.current_price;
   const pct = result?.stock?.price_change_pct ?? stock.price_change_pct;
 
@@ -690,6 +692,11 @@ function BoardBody({
             {/* 2. In one line */}
             <section className="px-5 py-5">
               <p className="text-xs font-medium text-muted">In one line</p>
+              {byRules && (
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  Our AI reader is busy, so this board is worked out from the price, valuation and filing data alone. News is not read.
+                </p>
+              )}
               {oneLiner ? (
                 <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{oneLiner}</p>
               ) : oneLinerFallback.length ? (
@@ -785,10 +792,14 @@ function BoardBody({
                 <FactorTile label="Momentum" word={momentum.word} steps={momentum.dots} note={notes.momentum} />
                 <div className="rounded-control border border-line bg-surface/60 p-3">
                   <dt className="text-xs text-muted">News tone</dt>
-                  <dd className={`mt-1 inline-flex items-center gap-1.5 text-sm font-semibold ${tone.cls}`}>
-                    <tone.Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                    {tone.word}
-                  </dd>
+                  {byRules ? (
+                    <dd className="mt-1 text-sm font-semibold text-muted">Not read today</dd>
+                  ) : (
+                    <dd className={`mt-1 inline-flex items-center gap-1.5 text-sm font-semibold ${tone.cls}`}>
+                      <tone.Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      {tone.word}
+                    </dd>
+                  )}
                 </div>
                 {(
                   [
