@@ -27,6 +27,17 @@
       "destination": "https://byteplay-backend-516340338766.asia-south1.run.app/seo/stocks"
     },
     {
+      "source": "/results",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|Meta-ExternalAgent|meta-externalagent|meta-externalfetcher|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|Discordbot|bingbot|Amazonbot|DuckAssistBot|YouBot|cohere-ai|MistralAI-User|Bytespider|CCBot).*"
+        }
+      ],
+      "destination": "https://byteplay-backend-516340338766.asia-south1.run.app/seo/results"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
