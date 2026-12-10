@@ -16,6 +16,7 @@ type Data = {
   documents?: Doc[];
   source?: string;
   source_url?: string;
+  exchange?: string;
 };
 
 const day = (iso?: string | null) =>
@@ -69,7 +70,7 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
   return (
     <div>
       <p className="text-sm text-ink/85">
-        We read <span className="num font-semibold text-ink">{data.filings_read}</span> filings {ticker} made on NSE
+        We read <span className="num font-semibold text-ink">{data.filings_read}</span> filings {ticker} made on {data.exchange || 'NSE'}
         {data.from ? <> from {day(data.from)} to {day(data.to)}</> : ' in the last year'}.{' '}
         {flagged.length === 0
           ? 'None of them was about any of the issues below.'
@@ -103,7 +104,7 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
                           <span>{it.title}</span>
                           <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" />
                         </a>
-                        <span className="block text-xs text-muted">NSE filing{it.date ? ` · ${day(it.date)}` : ''}</span>
+                        <span className="block text-xs text-muted">{data.exchange || 'NSE'} filing{it.date ? ` · ${day(it.date)}` : ''}</span>
                       </li>
                     ))}
                     {c.count > c.items.length && (
