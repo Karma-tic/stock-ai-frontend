@@ -8,7 +8,8 @@ type Item = { title: string; category: string; date: string | null; url: string 
 type Doc = { key: string; label: string; title: string; date: string | null; url: string };
 type CheckRow = { key: string; label: string; meaning: string; count: number; items: Item[] };
 type Data = {
-  status: 'ok' | 'unavailable';
+  status: 'ok' | 'partial' | 'unavailable';
+  recent?: { title: string; category: string; date: string | null; url: string }[];
   filings_read?: number;
   from?: string | null;
   to?: string | null;
@@ -52,6 +53,38 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
       </div>
     );
   }
+  if (state === 'ready' && data?.status === 'partial') {
+    return (
+      <div>
+        <p className="text-sm text-ink/85">
+          NSE and BSE are not answering our server just now, so the 12-month filing check is paused. These are the company&apos;s latest
+          announcements and documents, as listed by Screener.in, each linked to the original.
+        </p>
+        {data.recent && data.recent.length > 0 && (
+          <div className="mt-4">
+            <p className="text-xs font-medium text-muted">Latest announcements</p>
+            <ul className="mt-2 space-y-2">
+              {data.recent.map((r, i) => (
+                <li key={i} className="text-sm">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 text-ink/90 hover:text-accent">
+                    <span>{r.title}</span>
+                    <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" />
+                  </a>
+                  <span className="block text-xs text-muted">{r.category}{r.date ? ` · ${day(r.date)}` : ''}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <Documents docs={data.documents} />
+        <FollowFilings ticker={ticker} user={user} />
+        <p className="mt-4 text-xs text-muted">
+          {data.source_url && <a href={data.source_url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">{data.source}</a>}
+        </p>
+      </div>
+    );
+  }
+
   if (state === 'error' || !data || data.status !== 'ok' || !data.checks) {
     return (
       <p className="text-sm text-muted">
@@ -131,24 +164,7 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
         </div>
       )}
 
-      {data.documents && data.documents.length > 0 && (
-        <div className="mt-5">
-          <p className="text-xs font-medium text-muted">Latest company documents</p>
-          <ul className="mt-2 divide-y divide-line rounded-control border border-line">
-            {data.documents.map((d) => (
-              <li key={d.key}>
-                <a href={d.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 px-3 py-2.5 hover:bg-ink/[0.03]">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-ink group-hover:text-accent">{d.label}</span>
-                    <span className="block truncate text-xs text-muted">{d.title}{d.date ? ` · ${day(d.date)}` : ''}</span>
-                  </span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <Documents docs={data.documents} />
 
       <FollowFilings ticker={ticker} user={user} />
 
@@ -161,6 +177,28 @@ export default function FilingCheck({ ticker, user }: { ticker: string; user?: a
           </a>
         )}
       </p>
+    </div>
+  );
+}
+
+function Documents({ docs }: { docs?: Doc[] }) {
+  if (!docs || docs.length === 0) return null;
+  return (
+    <div className="mt-5">
+      <p className="text-xs font-medium text-muted">Latest company documents</p>
+      <ul className="mt-2 divide-y divide-line rounded-control border border-line">
+        {docs.map((d) => (
+          <li key={d.key}>
+            <a href={d.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 px-3 py-2.5 hover:bg-ink/[0.03]">
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-ink group-hover:text-accent">{d.label}</span>
+                <span className="block truncate text-xs text-muted">{d.title}{d.date ? ` · ${day(d.date)}` : ''}</span>
+              </span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
