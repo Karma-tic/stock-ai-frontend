@@ -55,8 +55,8 @@ export default function FollowFilings({ ticker, user }: { ticker: string; user?:
       <div className="flex items-start gap-3">
         <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-ink">Get an email if {ticker} files something on this list</p>
-          <p className="mt-0.5 text-xs text-muted">We check its NSE filings every two hours. No email when nothing matches. Free; unsubscribe in one tap.</p>
+          <p className="text-sm font-semibold text-ink">Get an email when {ticker} files its results or something on this list</p>
+          <p className="mt-0.5 text-xs text-muted">We check its NSE filings every two hours. No email when there is nothing new. Free; unsubscribe in one tap.</p>
 
           {user && following ? (
             <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
