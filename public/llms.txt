@@ -1,0 +1,19 @@
+# Stock AI (byteplay.org)
+
+> Free research pages for every NSE-listed Indian company, built from exchange filings, filed results and news, with every point linked to its source. Stock AI gives no buy, sell or hold calls and no price targets, and is not SEBI-registered.
+
+Each stock page (https://www.byteplay.org/stock/SYMBOL, for example /stock/TCS) shows:
+
+- Latest quarterly results: revenue, profit and EPS with year-on-year change, from the filed results.
+- What happened: recent NSE filings and news about the company, grouped by type (results, resignations, orders, ratings, regulatory actions).
+- Filing check: the company's last 12 months of NSE filings read for payment defaults, auditor exits, penalties and regulatory orders, tax demands and litigation, promoter pledges, credit rating downgrades, senior resignations and delayed results. Each match links to the filing.
+- Big investors: promoter, FII, DII and public shareholding by quarter.
+- Follow by email: an alert when the company files something on the filing-check list.
+
+## Pages
+
+- [All NSE stocks](https://www.byteplay.org/stocks): every NSE-listed company, with links to its page.
+- [IPOs](https://www.byteplay.org/ipos): open and upcoming Indian IPOs with dates, price, lot size, subscription and points to check.
+- [Market wrap](https://www.byteplay.org/market-wrap): what moved the Indian market each trading day, with sources.
+- [Invest](https://www.byteplay.org/invest): fixed deposit, small savings and other guaranteed rates compared.
+- [About](https://www.byteplay.org/about)
