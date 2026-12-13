@@ -1,5 +1,5 @@
 // src/components/ipos/IpoAlertsCard.tsx
-// "Email me new IPOs". Visitors: double opt-in. Signed-in users: one tap.
+// IPO news in one morning email. Visitors: double opt-in. Signed-in users: one tap.
 // Pro: included automatically, with a switch to turn it off.
 import { FormEvent, useEffect, useState } from 'react';
 import { BellRing, Check, Loader2 } from 'lucide-react';
@@ -75,11 +75,11 @@ export default function IpoAlertsCard() {
         </span>
         <div className="min-w-0">
           <h2 id="ipo-alerts-title" className="flex flex-wrap items-center gap-2 text-base font-semibold text-ink">
-            New IPO alerts
+            IPO news by email
             {me?.is_pro && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-semibold text-accent">Included with Pro</span>}
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">
-            An email when a new IPO is announced: dates, price, lot size, and the points in favour and to check.
+            One morning email on days with IPO news: what opens, closes or lists today, and new IPOs opening this week.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function IpoAlertsCard() {
             />
             <button type="submit" disabled={busy} className={buttonClass('primary', 'md')}>
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-              Email me new IPOs
+              Email me IPO news
             </button>
           </form>
         ))}
@@ -128,7 +128,7 @@ export default function IpoAlertsCard() {
             className={buttonClass(me.subscribed ? 'ghost' : 'primary', 'sm')}
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            {me.subscribed ? 'Turn off' : 'Email me new IPOs'}
+            {me.subscribed ? 'Turn off' : 'Email me IPO news'}
           </button>
         </div>
       )}
