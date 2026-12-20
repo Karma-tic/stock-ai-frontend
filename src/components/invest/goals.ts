@@ -1,5 +1,5 @@
 // src/components/invest/goals.ts
-// Goal-first entry to Invest Explorer. Each goal narrows 35 options to three worth a look,
+// Goal-first entry to Invest Explorer. Each goal narrows 35 options to three that match it,
 // with one factual reason each. Not a ranking or a recommendation.
 import type { LucideIcon } from 'lucide-react';
 import { Armchair, CalendarClock, Coins, Receipt, Sprout, Umbrella } from 'lucide-react';

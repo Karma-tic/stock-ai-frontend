@@ -1,3 +1,4 @@
+import SEO from './SEO';
 import PageLayout from './PageLayout';
 
 
@@ -5,6 +6,7 @@ export default function Disclaimer() {
   return (
     <PageLayout>
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Disclaimer | Stock AI by BytePlay" description="Stock AI is an educational research tool, not investment advice, and is not registered with SEBI. Read the full disclaimer on AI-generated content and investment risk." canonicalPath="/disclaimer" />
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl mb-2">Disclaimer</h1>
       <p className="text-muted text-sm mb-8">Last updated: May 2026 | BytePlay Technologies</p>
 

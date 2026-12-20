@@ -6,6 +6,9 @@ type SEOProps = {
   description: string;
   canonicalPath?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
+  /** Drop the canonical tag (used by the 404 page). */
+  noCanonical?: boolean;
 };
 
 const SITE_URL = 'https://www.byteplay.org';
@@ -25,6 +28,8 @@ export default function SEO({
   description,
   canonicalPath,
   type = 'website',
+  noindex = false,
+  noCanonical = false,
 }: SEOProps) {
   const location = useLocation();
 
@@ -33,6 +38,7 @@ export default function SEO({
     const canonicalUrl = `${SITE_URL}${path === '/' ? '' : path}`;
 
     document.title = title;
+    upsertMeta('meta[name="robots"]', { name: 'robots' }, noindex ? 'noindex, follow' : 'index, follow');
     upsertMeta('meta[name="description"]', { name: 'description' }, description);
     upsertMeta('meta[property="og:title"]', { property: 'og:title' }, title);
     upsertMeta('meta[property="og:description"]', { property: 'og:description' }, description);
@@ -47,8 +53,9 @@ export default function SEO({
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', canonicalUrl);
-  }, [canonicalPath, description, location.pathname, title, type]);
+    if (noCanonical) canonical.remove();
+    else canonical.setAttribute('href', canonicalUrl);
+  }, [canonicalPath, description, location.pathname, title, type, noindex, noCanonical]);
 
   return null;
 }

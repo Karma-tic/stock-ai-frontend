@@ -4,7 +4,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CircleAlert, CircleCheck } from 'lucide-react';
 import Term from '../ui/Term';
-import { Ipo, inr, known, stageLine } from './ipoData';
+import { Ipo, dayLabel, inr, known, stageLine } from './ipoData';
 
 /** Subscription on a log scale from 0.1x to 300x, with 1x, 10x and 100x marked. */
 function DemandMeter({ times }: { times: number }) {
@@ -43,8 +43,9 @@ function Fact({ label, value, hint }: { label: React.ReactNode; value: React.Rea
 }
 
 export default function IpoCard({ ipo }: { ipo: Ipo }) {
-  const brief = ipo.brief || { favour: [], check: [] };
-  const gmpTone = !ipo.gmp_known ? 'text-muted' : (ipo.gmp_value ?? 0) > 0 ? 'text-up' : (ipo.gmp_value ?? 0) < 0 ? 'text-down' : 'text-muted';
+  // The backend brief can mention the grey market; drop those lines (no-GMP rule).
+  const noGmp = (lines: string[] = []) => lines.filter((t) => !/grey[- ]?market|gray[- ]?market|\bgmp\b/i.test(t));
+  const brief = { favour: noGmp(ipo.brief?.favour), check: noGmp(ipo.brief?.check) };
   const stageTone =
     ipo.stage === 'open' ? 'bg-up/10 text-up' : ipo.stage === 'upcoming' ? 'bg-accent/10 text-accent' : 'bg-caution/10 text-caution';
   const showDemand = ipo.stage !== 'upcoming' && ipo.subscription_times != null;
@@ -72,15 +73,8 @@ export default function IpoCard({ ipo }: { ipo: Ipo }) {
         />
         <Fact label="Issue size" value={groupCr(known(ipo.issue_size)) || 'TBA'} />
         <Fact
-          label={<Term k="gmp">Grey-market premium</Term>}
-          value={
-            <span className={gmpTone}>
-              {!ipo.gmp_known ? 'Not quoted' : ipo.gmp_value != null ? (
-                <>₹{ipo.gmp_value}{ipo.gmp_percent != null && <span className="ml-1 text-xs font-medium">({ipo.gmp_percent.toFixed(1)}%)</span>}</>
-              ) : ipo.gmp}
-            </span>
-          }
-          hint="Unofficial and unregulated"
+          label="Allotment"
+          value={dayLabel(ipo.allotment_date)}
         />
       </dl>
 

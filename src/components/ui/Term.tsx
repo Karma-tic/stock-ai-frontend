@@ -6,10 +6,6 @@ import { Drawer } from 'vaul';
 import { X } from 'lucide-react';
 
 export const GLOSSARY: Record<string, { title: string; text: string }> = {
-  gmp: {
-    title: 'Grey-market premium (GMP)',
-    text: 'The extra price unofficial dealers quote for IPO shares before they list. It is unregulated, can change quickly, and is not a listing price guarantee.',
-  },
   sme: {
     title: 'SME IPO',
     text: 'An issue on the NSE Emerge or BSE SME platform for smaller companies. Lots are large (often over ₹1 lakh) and the shares can be hard to sell after listing.',

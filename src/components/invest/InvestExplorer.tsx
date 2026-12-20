@@ -166,7 +166,7 @@ export default function InvestExplorer({ user }: { user: any }) {
         <header className="max-w-2xl space-y-2">
           <p className="flex items-center gap-2 text-sm font-semibold text-accent"><Compass className="h-4 w-4" aria-hidden="true" /> Invest Explorer</p>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink text-balance sm:text-[2.5rem] sm:leading-[1.1]">Where should your money go?</h1>
-          <p className="text-muted">Pick what the money is for and see three options worth a look, with typical returns, risks and tax. Or browse all {catalog.options.length}, from FDs to global funds.</p>
+          <p className="text-muted">Pick what the money is for and see three options that match it, with typical returns, risks and tax. Or browse all {catalog.options.length}, from FDs to global funds.</p>
         </header>
 
         {/* Four numbers people check most; the full list lives under Today's rates */}

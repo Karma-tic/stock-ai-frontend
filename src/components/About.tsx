@@ -1,3 +1,4 @@
+import SEO from './SEO';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Info } from 'lucide-react';
 import PageHeader from './ui/PageHeader';
@@ -30,6 +31,7 @@ const SOURCES = [
 export default function About() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="About Stock AI | How BytePlay Researches NSE Stocks" description="What Stock AI by BytePlay does: source-linked NSE stock research built from exchange filings and financial news, with Evidence Boards, alerts and calculators. Not investment advice." canonicalPath="/about" />
       <PageHeader
         eyebrow="About"
         icon={Info}

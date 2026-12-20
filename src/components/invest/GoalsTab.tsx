@@ -1,5 +1,5 @@
 // src/components/invest/GoalsTab.tsx
-// Default view of /invest: "What is this money for?" → three options worth a look.
+// Default view of /invest: "What is this money for?" → three options that match it.
 import { useEffect, useMemo, useRef } from 'react';
 import { ArrowRight, Calculator, Check, Globe2, Plus, Scale } from 'lucide-react';
 import { InvestOption, LivePayload } from '../../data/investCatalog';
@@ -118,7 +118,7 @@ export default function GoalsTab(p: Props) {
         </section>
       ) : (
         <p className="rounded-card border border-dashed border-line px-5 py-6 text-center text-sm text-muted">
-          Pick a goal to see three options worth a look, or{' '}
+          Pick a goal to see three options that match it, or{' '}
           <button type="button" onClick={() => p.onSeeAll(null)} className="font-semibold text-accent underline underline-offset-2">browse all {p.options.length}</button>.
         </p>
       )}

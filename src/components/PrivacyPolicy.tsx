@@ -1,9 +1,11 @@
+import SEO from './SEO';
 import PageLayout from './PageLayout';
 
 export default function PrivacyPolicy() {
   return (
     <PageLayout>
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Privacy Policy | Stock AI by BytePlay" description="How Stock AI by BytePlay Technologies collects, uses and protects your information, including sign-in details, email subscriptions, cookies, Google AdSense and analytics." canonicalPath="/privacy" />
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl mb-2">Privacy Policy</h1>
       <p className="text-muted text-sm mb-8">Last updated: August 2026 | BytePlay Technologies</p>
 

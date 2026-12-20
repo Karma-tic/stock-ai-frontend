@@ -1,9 +1,11 @@
+import SEO from './SEO';
 import PageLayout from './PageLayout';
 
 export default function TermsOfService() {
   return (
     <PageLayout>
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Terms & Conditions | Stock AI by BytePlay" description="The terms and conditions for using Stock AI by BytePlay Technologies, an educational research tool for NSE-listed companies. Not investment advice." canonicalPath="/terms" />
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl mb-2">Terms &amp; Conditions</h1>
       <p className="text-muted text-sm mb-8">Last updated: May 2026 | BytePlay Technologies</p>
 
