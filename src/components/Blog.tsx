@@ -17,7 +17,7 @@ export default function Blog() {
     },
     {
       title: "Understanding Dividend Yield in Indian Stocks",
-      desc: "Dividend yield shows annual dividend as percentage of stock price. ITC, Coal India and PSU stocks typically offer high dividend yields, making them attractive for income investors.",
+      desc: "Dividend yield shows annual dividend as percentage of stock price. ITC, Coal India and PSU stocks have historically paid higher dividend yields than many other large companies.",
       link: "/blog/dividend-yield-india"
     },
     {

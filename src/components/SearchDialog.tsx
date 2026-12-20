@@ -19,7 +19,7 @@ const PAGES = [
   { to: '/today', label: 'Today: news for your stocks', words: 'today radar alerts filings' },
   { to: '/results', label: 'Results calendar', words: 'results calendar earnings quarterly board meeting q3 q4' },
   { to: '/market-wrap', label: 'Market wrap', words: 'market wrap nifty sensex close daily' },
-  { to: '/ipos', label: 'IPO tracker', words: 'ipo gmp listing subscription' },
+  { to: '/ipos', label: 'IPO tracker', words: 'ipo listing subscription allotment' },
   { to: '/?tab=portfolio', label: 'Portfolio', words: 'portfolio holdings' },
   { to: '/stocks/screener', label: 'Stock screener', words: 'screener filter pe' },
   { to: '/stocks/dividends', label: 'Dividend tracker', words: 'dividend yield record date' },

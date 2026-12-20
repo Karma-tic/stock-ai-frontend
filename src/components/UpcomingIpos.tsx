@@ -37,16 +37,6 @@ function readFilters() {
   }
 }
 
-function Score({ value = 1 }: { value?: number }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" title={`Grey-market activity ${value} out of 5`} aria-label={`Grey-market activity ${value} out of 5`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <i key={i} className={`h-1.5 w-2.5 rounded-full ${i <= value ? 'bg-cobalt' : 'bg-ink/15'}`} />
-      ))}
-    </span>
-  );
-}
-
 type IpoState = 'open' | 'listed' | 'closed' | 'upcoming';
 
 function getIpoState(status = 'Upcoming'): IpoState {
@@ -101,7 +91,6 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
       state === 'open' ? 'bg-up/10 text-up' : state === 'listed' ? 'bg-ink/[0.06] text-muted' : state === 'closed' ? 'bg-caution/10 text-caution' : 'bg-accent/10 text-accent';
     return <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone}`}>{status}</span>;
   };
-  const gmpTone = (gmp?: string) => (/^\s*-/.test(gmp || '') ? 'text-down' : /^\s*(₹\s*)?0(\.0+)?\s*(\(|$)/.test(gmp || '') || !gmp ? 'text-muted' : 'text-up');
 
   if (loading)
     return (
@@ -139,12 +128,11 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
                 <dd className="num text-sm font-medium text-ink">{fmtRange(ipo.price_band)}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted">Grey-market premium</dt>
-                <dd className={`num text-sm font-medium ${gmpTone(ipo.gmp)}`}>{ipo.gmp || 'n/a'}</dd>
+                <dt className="text-xs text-muted">Subscription</dt>
+                <dd className="num text-sm font-medium text-ink">{blankToNull(ipo.subscription) || '–'}</dd>
               </div>
             </dl>
-            <div className="mt-4 flex items-center justify-between">
-              <Score value={ipo.activity_score} />
+            <div className="mt-4 flex items-center justify-end">
               <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent" />
             </div>
           </Link>
@@ -197,15 +185,11 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
                     <span className="text-muted">
                       Price <span className="text-ink">{fmtRange(ipo.price_band)}</span>
                     </span>
-                    <span className="text-muted">
-                      GMP <span className={gmpTone(ipo.gmp)}>{ipo.gmp || 'n/a'}</span>
-                    </span>
                     {blankToNull(ipo.subscription) && (
                       <span className="text-muted">
                         Subscribed <span className="text-ink">{ipo.subscription}</span>
                       </span>
                     )}
-                    <Score value={ipo.activity_score} />
                   </div>
                 </Link>
               </li>
@@ -217,7 +201,7 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
             <table className="w-full min-w-[980px] text-left text-sm">
               <thead className="border-b border-line text-xs text-muted">
                 <tr>
-                  {['IPO', 'GMP', 'Activity', 'Subscribed', 'Price band', 'Issue size', 'Lot', 'Opens', 'Closes', 'Allotment', 'Listing', 'Updated'].map((h) => (
+                  {['IPO', 'Subscribed', 'Price band', 'Issue size', 'Lot', 'Opens', 'Closes', 'Allotment', 'Listing', 'Updated'].map((h) => (
                     <th key={h} scope="col" className="whitespace-nowrap px-3 py-3 font-medium first:pl-0">
                       {h}
                     </th>
@@ -235,10 +219,6 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
                         <span className="text-xs text-muted">{ipo.category}</span>
                         {badge(ipo.status)}
                       </div>
-                    </td>
-                    <td className={`num whitespace-nowrap px-3 py-3 font-medium ${gmpTone(ipo.gmp)}`}>{ipo.gmp || 'n/a'}</td>
-                    <td className="px-3 py-3">
-                      <Score value={ipo.activity_score} />
                     </td>
                     <td className="num px-3 py-3 text-ink/85">{ipo.subscription || '–'}</td>
                     <td className="num whitespace-nowrap px-3 py-3 text-ink/85">{fmtRange(ipo.price_band)}</td>
@@ -259,7 +239,7 @@ export default function UpcomingIpos({ compact = false }: { compact?: boolean })
 
       <p className="mt-4 flex items-start gap-2 text-xs text-muted">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        Grey-market premium (GMP) is unofficial and unregulated. It is not a listing price guarantee. Data from InvestorGain; check the exchange documents before you apply.
+        Dates, prices and subscription from InvestorGain. Check the exchange documents before you apply.
       </p>
     </div>
   );

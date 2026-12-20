@@ -146,7 +146,7 @@ function InvestCard() {
   return (
     <Shell tone={t} className="lg:row-span-2">
       <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} className="flex h-full flex-col">
-        <Head Icon={Compass} tone={t} title="Invest Explorer" text="Pick what the money is for and see three options worth a look." />
+        <Head Icon={Compass} tone={t} title="Invest Explorer" text="Pick what the money is for and see three options that match it." />
         <ul className="relative z-[1] mt-5 grid grid-cols-2 gap-1.5">
           {GOALS.map((x, k) => {
             const Icon = x.icon;

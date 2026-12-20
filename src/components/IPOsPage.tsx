@@ -7,7 +7,6 @@ import Segmented from './ui/Segmented';
 import { Button } from './ui/Button';
 import IpoCalendar from './ipos/IpoCalendar';
 import IpoCard from './ipos/IpoCard';
-import GmpVsListing from './ipos/GmpVsListing';
 import IpoAlertsCard from './ipos/IpoAlertsCard';
 import { Ipo, IpoStage, useIpos } from './ipos/ipoData';
 
@@ -46,8 +45,8 @@ export default function IPOsPage() {
   return (
     <div className="min-h-[100dvh] bg-canvas">
       <SEO
-        title="Upcoming IPOs India | GMP, Dates, Subscription and IPO Briefs | Stock AI"
-        description="Open and upcoming Indian IPOs with dates, price, minimum investment, subscription, grey-market premium, and a plain-language brief of the points in favour and to check."
+        title="Upcoming IPOs India | Dates, Price Band, Subscription and IPO Briefs | Stock AI"
+        description="Open and upcoming Indian IPOs with dates, price, minimum investment, subscription, and a plain-language brief of the points in favour and to check."
         canonicalPath="/ipos"
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -123,13 +122,12 @@ export default function IPOsPage() {
               );
             })}
 
-            <GmpVsListing ipos={shown} />
           </div>
         )}
 
         <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-muted">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Data from InvestorGain, refreshed every 30 minutes. The grey-market premium is unofficial and unregulated. Points in favour and
+          Data from InvestorGain, refreshed every 30 minutes. Points in favour and
           to check come from the numbers shown and are not a recommendation; Stock AI is not SEBI-registered. Read the offer document (RHP) before you apply.
         </p>
       </div>

@@ -74,6 +74,7 @@ const IPOsPage = lazyPage(() => import('./components/IPOsPage'));
 const IpoDetailPage = lazyPage(() => import('./components/IpoDetailPage'));
 const BetaApplication = lazyPage(() => import('./components/BetaApplication'));
 const InvestExplorer = lazyPage(() => import('./components/invest/InvestExplorer'));
+const NotFound = lazyPage(() => import('./components/NotFound'));
 
 // True when this browser might hold a signed-in session (or is returning from a sign-in).
 // Visitors who have never signed in skip the session check and see the page immediately.
@@ -226,7 +227,7 @@ function AppLayout({ user, isDarkMode, onToggleTheme }: { user: any; isDarkMode:
           } />
           
           <Route
-            path="*"
+            path="/"
             element={
               user ? (
                 <Dashboard />
@@ -235,6 +236,8 @@ function AppLayout({ user, isDarkMode, onToggleTheme }: { user: any; isDarkMode:
               )
             }
           />
+          {/* Unknown URLs show a real "not found" page instead of the homepage. */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
         </div>

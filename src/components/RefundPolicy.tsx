@@ -1,9 +1,11 @@
+import SEO from './SEO';
 import PageLayout from './PageLayout';
 
 export default function RefundPolicy() {
   return (
     <PageLayout>
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Refund Policy | Stock AI by BytePlay" description="Refund and cancellation policy for paid Stock AI plans from BytePlay Technologies, including how to request a refund." canonicalPath="/refund" />
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl mb-2">Refund Policy</h1>
       <p className="text-muted text-sm mb-8">Last updated: May 2026 | BytePlay Technologies</p>
 

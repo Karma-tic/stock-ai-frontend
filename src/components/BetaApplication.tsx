@@ -1,3 +1,4 @@
+import SEO from './SEO';
 import { FormEvent, useState } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -32,6 +33,7 @@ export default function BetaApplication() {
 
   return (
     <main className="min-h-[75vh] bg-canvas px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Beta: Portfolio Event Radar | Stock AI" description="Apply to test the Stock AI Portfolio Event Radar beta: filings, results and news for the stocks you hold or watch, with sources linked." canonicalPath="/beta" />
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <section className="pt-3">
           <p className="text-sm font-medium text-accent">Research beta</p>

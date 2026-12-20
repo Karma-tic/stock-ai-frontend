@@ -1,3 +1,4 @@
+import SEO from './SEO';
 
 import { Mail, CreditCard, Shield, Wrench } from "lucide-react";
 
@@ -5,6 +6,7 @@ export default function Contact() {
   return (
     
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <SEO title="Contact Stock AI | BytePlay Technologies" description="Contact the Stock AI team at BytePlay Technologies for general enquiries, payment and billing, privacy requests or technical support." canonicalPath="/contact" />
         <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl mb-2">Contact Us</h1>
         <p className="text-muted text-sm mb-8">BytePlay Technologies — Stock AI</p>
 

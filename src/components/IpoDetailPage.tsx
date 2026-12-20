@@ -74,7 +74,6 @@ export default function IpoDetailPage() {
   const demand = evidence.investor_demand || {};
   const documents = evidence.source_documents?.length ? evidence.source_documents : ipo.source_url ? [{ title: 'Live IPO data source', url: ipo.source_url, type: 'Market data' }] : [];
   const officialReady = evidence.verification_status === 'official_documents_found';
-  const gmpNegative = /^\s*-/.test(ipo.gmp || '');
   const cr = (v?: number | null) => (v != null ? `₹${v.toLocaleString('en-IN')} Cr` : '–');
 
   return (
@@ -96,9 +95,9 @@ export default function IpoDetailPage() {
             <p className="mt-2 text-xs text-muted">Source last updated: {ipo.source_updated_at || 'not available'}</p>
           </div>
           <div className="shrink-0 rounded-card border border-line bg-surface p-4 sm:min-w-[220px]">
-            <p className="text-xs text-muted">Grey-market premium (unofficial)</p>
-            <p className={`num mt-1 text-2xl font-semibold ${gmpNegative ? 'text-down' : 'text-ink'}`}>{ipo.gmp || 'n/a'}</p>
-            <p className="mt-1 text-xs text-muted">Sentiment only. Not a valuation or a listing guarantee.</p>
+            <p className="text-xs text-muted">Price band</p>
+            <p className="num mt-1 text-2xl font-semibold text-ink">{fmtRange(ipo.price_band)}</p>
+            {ipo.lot_size && <p className="mt-1 text-xs text-muted">Lot size {ipo.lot_size}</p>}
           </div>
         </header>
 
@@ -120,8 +119,8 @@ export default function IpoDetailPage() {
             <FactGrid>
               <Fact label="Price band" value={fmtRange(ipo.price_band)} />
               <Fact label="Lot size" value={ipo.lot_size} />
-              <Fact label="Estimated listing" value={ipo.est_listing_price} />
-              <Fact label="Grey-market activity" value={`${ipo.activity_score || 1} of 5`} />
+              <Fact label="Issue size" value={ipo.issue_size} />
+              <Fact label="Subscription" value={ipo.subscription} />
               <Fact label="Opens" value={fmtDay(ipo.open_date, true)} />
               <Fact label="Closes" value={fmtDay(ipo.close_date, true)} />
               <Fact label="Allotment" value={fmtDay(ipo.allotment_date, true)} />
@@ -146,7 +145,7 @@ export default function IpoDetailPage() {
                 ) : null}
               </div>
             ) : (
-              <EmptyEvidence>Business model, customers and growth drivers appear once they are verified from the offer document. We do not write a company story from grey-market data.</EmptyEvidence>
+              <EmptyEvidence>Business model, customers and growth drivers appear once they are verified from the offer document.</EmptyEvidence>
             )}
           </section>
 
