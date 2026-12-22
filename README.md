@@ -1,15 +1,17 @@
-# Stock AI
+# Stock AI by BytePlay
 
 AI-assisted research for Indian retail investors: stock analysis, IPO evidence, an event radar for your watchlist, screeners and calculators, all for NSE-listed companies.
 
-**Live:** [byteplay.org](https://byteplay.org) · **Frontend:** this repo · **Backend:** FastAPI service (private repo; described below)
+[Open Stock AI](https://www.byteplay.org/) · [Architecture](#architecture) · [Run locally](#run-locally)
+
+This repository contains the React frontend. The FastAPI backend lives in a private repository.
 
 **Stack:** React 18 · TypeScript · React Router · Tailwind CSS · Supabase Auth · lightweight-charts · Axios · Vercel
 **Backend:** Python · FastAPI · APScheduler · Supabase (Postgres) · Angel One SmartAPI · yfinance · Playwright · Groq / Gemini / NVIDIA NIM / OpenAI
 
 > **Not investment advice.** Stock AI is an educational research tool. It is not registered with SEBI as a research analyst or investment adviser. Talk to a SEBI-registered adviser before making investment decisions.
 
-<!-- Add a 60-second demo GIF here: docs/demo.gif -->
+![Stock AI by BytePlay research interface](docs/previews/stock-ai.webp)
 
 ## What it does
 
